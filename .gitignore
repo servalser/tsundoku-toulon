@@ -1,0 +1,14 @@
+# Fichiers documentation — jamais commités
+*.md
+
+# Dossier de configuration locale Claude Code (contient des chemins personnels)
+.claude/
+
+# Fichiers sensibles
+.env
+.env.*
+*.local
+
+# Système
+.DS_Store
+Thumbs.db

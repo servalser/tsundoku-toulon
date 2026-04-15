@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tsundoku Toulon — Librairie manga indépendante. Sorties, réservations, événements et quiz manga à Toulon.">
+    <title>Tsundoku Toulon — Librairie Manga</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Zen+Kaku+Gothic+New:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="navbar">
+    <a class="nav-logo" onclick="afficherSection('accueil'); return false;" href="#accueil">
+        <img src="img/logo.png" class="nav-logo-img" alt="Logo Tsundoku" onerror="this.style.display='none'">
+        <span class="nav-logo-txt">TSUNDOKU TOULON</span>
+    </a>
+
+    <ul class="nav-liens" id="nav-liens">
+        <li><a href="#sorties"    data-sec="sorties"    onclick="afficherSection('sorties');    return false;">Sorties</a></li>
+        <li><a href="#reservation" data-sec="reservation" onclick="afficherSection('reservation'); return false;">Réservation</a></li>
+        <li><a href="#quiz"       data-sec="quiz"       onclick="afficherSection('quiz');       return false;" class="nav-quiz">🎯 Quiz</a></li>
+        <li><a href="#contact"    data-sec="contact"    onclick="afficherSection('contact');    return false;">Contact</a></li>
+        <li><a href="#mon-espace" data-sec="mon-espace" onclick="afficherSection('mon-espace'); return false;" id="btn-mon-espace" class="nav-cta">👤 Mon Espace</a></li>
+    </ul>
+
+    <button class="nav-burger" id="nav-burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- ============================================================
+     CONTENU PRINCIPAL (SPA)
+     ============================================================ -->
+<main id="contenu-principal">
+
+    <!-- ===================================================
+         ACCUEIL
+         =================================================== -->
+    <div id="sec-accueil" class="section-spa active">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-badge">Librairie manga indépendante · Toulon</div>
+                <h1 class="hero-titre">
+                    <span class="rose">TSUNDOKU</span>
+                    <span class="blanc">TOULON</span>
+                </h1>
+                <p class="hero-desc">Votre librairie manga au cœur de Toulon. Sorties, coups de cœur, événements et quiz — tout l'univers manga en un seul endroit.</p>
+                <div class="hero-btns">
+                    <button class="btn btn-primary btn-lg" onclick="afficherSection('sorties')">📅 Voir les sorties</button>
+                    <button class="btn btn-outline btn-lg" onclick="afficherSection('reservation')">📚 Réserver un manga</button>
+                </div>
+            </div>
+            <div class="hero-scroll">
+                <div class="hero-scroll-line"></div>
+                <span>Découvrir</span>
+            </div>
+        </section>
+
+        <!-- AGENDA -->
+        <section class="home-section">
+            <div class="container reveal">
+                <div class="home-section-head">
+                    <h2>📅 <span class="gradient-text">Événements à venir</span></h2>
+                    <span class="badge badge-rose">Agenda</span>
+                </div>
+                <div id="home-agenda"></div>
+            </div>
+        </section>
+
+        <!-- GALERIE -->
+        <section class="home-section">
+            <div class="container reveal">
+                <div class="home-section-head">
+                    <h2>📸 <span class="gradient-text">Notre Boutique</span></h2>
+                    <span class="badge badge-gris">Galerie</span>
+                </div>
+                <div id="home-galerie"></div>
+            </div>
+        </section>
+
+        <!-- SÉLECTION ÉQUIPE -->
+        <section class="home-section">
+            <div class="container reveal">
+                <div class="home-section-head">
+                    <h2>⭐ <span class="gradient-text">Sélection Équipe</span></h2>
+                    <span class="badge badge-or">Coups de cœur</span>
+                </div>
+                <div id="home-selection"></div>
+            </div>
+        </section>
+
+        <!-- QUIZ TEASER -->
+        <section class="home-section">
+            <div class="container">
+                <div class="quiz-teaser reveal">
+                    <h2>🎯 <span class="gradient-text">Teste tes connaissances !</span></h2>
+                    <p>Quiz manga, culture japonaise, personnages iconiques... Es-tu un vrai connaisseur ?</p>
+                    <button class="btn btn-primary btn-lg" onclick="afficherSection('quiz')">Commencer le quiz →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARTICLES -->
+        <section class="home-section">
+            <div class="container reveal">
+                <div class="home-section-head">
+                    <h2>📰 <span class="gradient-text">Actualités</span></h2>
+                    <span class="badge badge-bleu">Blog</span>
+                </div>
+                <div id="home-articles"></div>
+            </div>
+        </section>
+
+        <!-- INSTAGRAM FEED -->
+        <section class="home-section">
+            <div class="container reveal">
+                <div class="home-section-head">
+                    <h2>📱 <span class="gradient-text">Suivez-nous</span></h2>
+                    <a href="https://instagram.com/tsundoku_toulon" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Instagram →</a>
+                </div>
+                <div id="home-instagram"></div>
+            </div>
+        </section>
+
+        <!-- AVIS -->
+        <section class="home-section">
+            <div class="container reveal">
+                <div class="home-section-head">
+                    <h2>💬 <span class="gradient-text">Ce qu'on dit de nous</span></h2>
+                </div>
+                <div class="avis-layout">
+                    <!-- Google Reviews -->
+                    <div class="google-avis-card">
+                        <span class="google-logo">⭐</span>
+                        <div class="google-note">4.8</div>
+                        <div class="etoiles" style="justify-content:center;font-size:1.2rem;margin:0.3rem 0">★★★★★</div>
+                        <div class="google-sous">Avis Google · Tsundoku Toulon</div>
+                        <a href="https://g.page/r/tsundoku-toulon/review" target="_blank" rel="noopener" class="btn btn-ghost btn-sm btn-block" style="margin-top:0.75rem">
+                            Voir les avis Google →
+                        </a>
+                        <a href="https://g.page/r/tsundoku-toulon/review" target="_blank" rel="noopener" class="btn btn-outline btn-sm btn-block" style="margin-top:0.5rem">
+                            Laisser un avis ⭐
+                        </a>
+                    </div>
+                    <!-- Avis personnalisés -->
+                    <div id="home-avis"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="home-section">
+            <div class="container reveal">
+                <div class="home-section-head">
+                    <h2>❓ <span class="gradient-text">Questions fréquentes</span></h2>
+                </div>
+                <div class="container-sm" style="padding:0">
+                    <div id="home-faq"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HORAIRES + CARTE -->
+        <section class="home-section">
+            <div class="container">
+                <div class="section-head" style="text-align:left;padding:0 0 2rem">
+                    <h2>🕐 <span class="gradient-text">Nous Trouver</span></h2>
+                </div>
+                <div class="horaires-map reveal">
+                    <!-- Horaires -->
+                    <div class="horaires-carte">
+                        <h3>Horaires d'ouverture</h3>
+                        <div class="horaire-item"><span class="horaire-jour">Lundi</span><span class="horaire-heure">14h00 – 19h00</span></div>
+                        <div class="horaire-item"><span class="horaire-jour">Mardi</span><span class="horaire-heure">10h00 – 19h00</span></div>
+                        <div class="horaire-item"><span class="horaire-jour">Mercredi</span><span class="horaire-heure">10h00 – 19h00</span></div>
+                        <div class="horaire-item"><span class="horaire-jour">Jeudi</span><span class="horaire-heure">10h00 – 19h00</span></div>
+                        <div class="horaire-item"><span class="horaire-jour">Vendredi</span><span class="horaire-heure">10h00 – 19h00</span></div>
+                        <div class="horaire-item"><span class="horaire-jour">Samedi</span><span class="horaire-heure">10h00 – 19h00</span></div>
+                        <div class="horaire-item"><span class="horaire-jour">Dimanche</span><span class="horaire-ferme">Fermé</span></div>
+                        <div class="horaires-adresse">
+                            <strong>📍 Adresse</strong><br>
+                            20 Rue Pierre Semard<br>83000 Toulon<br><br>
+                            <strong>📱 Notre instagram</strong><br>
+                            <a href="https://instagram.com/tsundoku_toulon" target="_blank" rel="noopener" style="color:var(--rose-clair)">@tsundoku_toulon</a>
+                        </div>
+                    </div>
+
+                    <!-- Google Maps -->
+                    <div class="map-container">
+                        <iframe
+                            src="https://maps.google.com/maps?q=20+Rue+Pierre+Semard,+83000+Toulon&output=embed&hl=fr"
+                            title="Tsundoku Toulon — 20 Rue Pierre Semard"
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div><!-- fin sec-accueil -->
+
+    <!-- ===================================================
+         SORTIES
+         =================================================== -->
+    <div id="sec-sorties" class="section-spa">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="gradient-text">Sorties Manga</h2>
+                <div class="sep"></div>
+                <p>Les prochaines parutions à ne pas manquer</p>
+            </div>
+            <div class="sorties-section">
+                <div id="liste-sorties"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================
+         RÉSERVATION
+         =================================================== -->
+    <div id="sec-reservation" class="section-spa">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="gradient-text">Réserver un Manga</h2>
+                <div class="sep"></div>
+                <p>Mettez de côté vos mangas, récupérez-les en boutique</p>
+            </div>
+
+            <!-- Zone non connecté -->
+            <div id="resa-deconnecte" style="display:none">
+                <div class="connexion-carte">
+                    <h2>Connexion requise</h2>
+                    <p class="sous">Connectez-vous depuis votre espace personnel pour réserver des mangas.</p>
+                    <button class="btn btn-primary btn-block" onclick="afficherSection('mon-espace')">
+                        👤 Accéder à mon espace →
+                    </button>
+                    <div class="info-creation" style="margin-top:1rem">
+                        💡 Pas encore de compte ? Les comptes sont créés en boutique. Venez nous voir au 20 Rue Pierre Semard, Toulon !
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone connecté -->
+            <div id="resa-connecte" style="display:none">
+                <div class="resa-layout">
+                    <!-- Formulaire de réservation -->
+                    <div>
+                        <div class="resa-form-card">
+                            <h3>➕ Nouvelle réservation</h3>
+                            <form class="form" id="form-resa">
+                                <div class="field">
+                                    <label>Titre du manga *</label>
+                                    <input type="text" id="resa-titre" placeholder="Ex : One Piece, Naruto..." required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="field">
+                                        <label>Tome / Volume</label>
+                                        <input type="text" id="resa-tome" placeholder="Ex : Tome 107">
+                                    </div>
+                                    <div class="field">
+                                        <label>Auteur</label>
+                                        <input type="text" id="resa-auteur" placeholder="Ex : Eiichiro Oda">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    📚 Réserver ce manga
+                                </button>
+                            </form>
+                        </div>
+
+                        <div style="margin-top:1.5rem">
+                            <h3 style="font-size:1.3rem;margin-bottom:1rem">Mes réservations <span id="cpt-resa" class="badge badge-rose" style="font-family:sans-serif">—</span></h3>
+                            <div id="liste-reservations"></div>
+                        </div>
+                    </div>
+
+                    <!-- Infos et quota -->
+                    <div>
+                        <div class="resa-quota">
+                            <div class="resa-quota-head">📊 Disponibilité boutique</div>
+                            <div class="quota-bar"><div class="quota-fill" id="quota-fill" style="width:0%"></div></div>
+                            <div class="quota-label" id="quota-label">Chargement...</div>
+
+                            <div class="resa-regles">
+                                <h4>Règles de réservation</h4>
+                                <div class="resa-regle">✅ <span>Maximum <strong>5 réservations</strong> simultanées par compte</span></div>
+                                <div class="resa-regle">⏰ <span>Récupération sous <strong>7 jours</strong> après réservation</span></div>
+                                <div class="resa-regle">💳 <span>Le paiement s'effectue <strong>en boutique</strong> lors du retrait</span></div>
+                                <div class="resa-regle">📍 <span>Retrait uniquement au <strong>20 Rue Pierre Semard, Toulon</strong></span></div>
+                                <div class="resa-regle">📞 <span>Délai dépassé ? <a href="#contact" onclick="afficherSection('contact');return false;" style="color:var(--rose-clair)">Contactez-nous</a></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================
+         QUIZ
+         =================================================== -->
+    <div id="sec-quiz" class="section-spa">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="gradient-text">Quiz Manga</h2>
+                <div class="sep"></div>
+                <p>Teste tes connaissances sur l'univers manga !</p>
+            </div>
+            <div class="quiz-section">
+                <div id="zone-quiz"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================
+         CONTACT
+         =================================================== -->
+    <div id="sec-contact" class="section-spa">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="gradient-text">Nous Contacter</h2>
+                <div class="sep"></div>
+                <p>Une question ? Un renseignement ? On vous répond rapidement !</p>
+            </div>
+            <div class="contact-layout">
+                <!-- Formulaire -->
+                <div class="contact-form-carte reveal">
+                    <h3>✉️ Envoyer un message</h3>
+                    <form class="form" id="form-contact">
+                        <div class="form-row">
+                            <div class="field">
+                                <label>Votre nom *</label>
+                                <input type="text" id="c-nom" placeholder="Prénom Nom" required>
+                            </div>
+                            <div class="field">
+                                <label>Votre email *</label>
+                                <input type="email" id="c-email" placeholder="email@exemple.fr" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Sujet</label>
+                            <input type="text" id="c-sujet" placeholder="Ex : Question sur une réservation...">
+                        </div>
+                        <div class="field">
+                            <label>Message *</label>
+                            <textarea id="c-message" placeholder="Votre message..." rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            Envoyer le message ✉️
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Infos contact -->
+                <div class="contact-infos reveal delay-2">
+                    <div class="contact-info-item">
+                        <span class="contact-info-icon">📍</span>
+                        <div class="contact-info-titre">Adresse</div>
+                        <div class="contact-info-val">20 Rue Pierre Semard<br>83000 Toulon</div>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-info-icon">🕐</span>
+                        <div class="contact-info-titre">Horaires</div>
+                        <div class="contact-info-val">
+                            Lundi : 14h – 19h<br>
+                            Mar–Sam : 10h – 19h<br>
+                            Dimanche : Fermé
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-info-icon">📱</span>
+                        <div class="contact-info-titre">Réseaux sociaux</div>
+                        <div class="contact-info-val">
+                            <a href="https://instagram.com/tsundoku_toulon" target="_blank" rel="noopener" style="color:var(--rose-clair)">Instagram @tsundoku_toulon</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item" style="background:rgba(255,64,129,0.04);border-color:rgba(255,64,129,0.15)">
+                        <span class="contact-info-icon">💡</span>
+                        <div class="contact-info-titre">Délai de réponse</div>
+                        <div class="contact-info-val">Nous répondons généralement sous 24h–48h. Pour les urgences, venez directement en boutique !</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================
+         MON ESPACE
+         =================================================== -->
+    <div id="sec-mon-espace" class="section-spa">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="gradient-text">Mon Espace</h2>
+                <div class="sep"></div>
+                <p>Gérez vos réservations et suivez votre fidélité</p>
+            </div>
+
+            <!-- Zone non connecté -->
+            <div id="espace-deconnecte" style="display:none">
+                <div class="connexion-carte">
+                    <span style="font-size:3rem;display:block;margin-bottom:0.75rem">🔐</span>
+                    <h2>Connexion</h2>
+                    <p class="sous">Accédez à vos réservations et à votre carte de fidélité.</p>
+
+                    <form class="form" id="form-connexion">
+                        <div class="field">
+                            <label>Email</label>
+                            <input type="email" id="conn-email" placeholder="votre@email.fr" autocomplete="email" required>
+                        </div>
+                        <div class="field">
+                            <label>Mot de passe</label>
+                            <input type="password" id="conn-mdp" placeholder="••••••••" autocomplete="current-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Se connecter →</button>
+                    </form>
+
+                    <div class="info-creation">
+                        💡 <strong>Pas encore de compte ?</strong> Les comptes sont créés exclusivement en boutique lors de votre première visite. Venez nous voir au <strong>20 Rue Pierre Semard, Toulon</strong> et repartez avec votre accès !
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone connecté -->
+            <div id="espace-connecte" style="display:none">
+                <div class="espace-layout">
+                    <!-- Sidebar -->
+                    <div class="espace-sidebar">
+                        <div class="espace-avatar">👤</div>
+                        <div class="espace-nom" id="espace-nom">—</div>
+                        <div class="espace-email" id="espace-email-val">—</div>
+
+                        <button class="espace-nav-item actif" onclick="basculerEspacePanneau('tableau')">
+                            📊 Tableau de bord
+                        </button>
+                        <button class="espace-nav-item" onclick="basculerEspacePanneau('reservations')">
+                            📚 Mes réservations
+                        </button>
+                        <button class="espace-nav-item" onclick="basculerEspacePanneau('fidelite')">
+                            ⭐ Carte fidélité
+                        </button>
+                        <button class="espace-nav-item" onclick="ClientAuth.deconnecter()" style="margin-top:1rem;color:#ef9a9a">
+                            🚪 Se déconnecter
+                        </button>
+                    </div>
+
+                    <!-- Contenu -->
+                    <div class="espace-contenu">
+                        <!-- Tableau de bord -->
+                        <div class="espace-panneau actif" id="espace-pan-tableau">
+                            <h3 style="font-size:1.6rem;margin-bottom:1.5rem">Bonjour ! 👋</h3>
+                            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:1.5rem">
+                                <div class="info-card" style="text-align:left">
+                                    <span class="info-icone">📚</span>
+                                    <h3 class="info-titre" id="espace-resa-actives">—</h3>
+                                    <p class="info-txt">Réservations actives</p>
+                                </div>
+                                <div class="info-card" style="text-align:left">
+                                    <span class="info-icone">⭐</span>
+                                    <h3 class="info-titre" id="espace-points">—</h3>
+                                    <p class="info-txt">Points fidélité</p>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                                <button class="btn btn-primary" onclick="afficherSection('reservation')">📚 Réserver un manga</button>
+                                <button class="btn btn-ghost" onclick="basculerEspacePanneau('fidelite'); document.querySelectorAll('.espace-nav-item')[2].classList.add('actif'); document.querySelectorAll('.espace-nav-item')[0].classList.remove('actif')">⭐ Voir ma fidélité</button>
+                            </div>
+                        </div>
+
+                        <!-- Réservations -->
+                        <div class="espace-panneau" id="espace-pan-reservations">
+                            <h3 style="font-size:1.6rem;margin-bottom:1.5rem">📚 Mes Réservations</h3>
+                            <div id="liste-reservations"></div>
+                        </div>
+
+                        <!-- Fidélité -->
+                        <div class="espace-panneau" id="espace-pan-fidelite">
+                            <h3 style="font-size:1.6rem;margin-bottom:1.5rem">⭐ Ma Carte Fidélité</h3>
+                            <div class="fidelite-card">
+                                <div class="fidelite-label">Points cumulés</div>
+                                <div class="fidelite-points" id="fidelite-points-grand">—</div>
+                                <div class="fidelite-sous">Chaque visite en caisse rapporte des points. Demandez à l'équipe les avantages disponibles !</div>
+                            </div>
+                            <div class="info-creation" style="margin-top:1rem">
+                                💡 Les points sont attribués par l'équipe lors de chaque passage en caisse. Votre compteur est mis à jour après chaque visite en boutique.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main><!-- fin contenu-principal -->
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <span class="logo-txt">TSUNDOKU TOULON</span>
+            <p>Votre librairie manga indépendante au cœur de Toulon (Var). Plus de 1000 références, événements réguliers et une équipe passionnée.</p>
+            <p style="margin-top:0.75rem;font-style:italic;font-size:0.8rem;color:var(--subtle)">
+                「積ん読」 — L'art d'accumuler des mangas avec passion.
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Navigation</h4>
+            <a href="#" onclick="afficherSection('accueil');return false;">Accueil</a>
+            <a href="#" onclick="afficherSection('sorties');return false;">Sorties manga</a>
+            <a href="#" onclick="afficherSection('reservation');return false;">Réservation</a>
+            <a href="#" onclick="afficherSection('quiz');return false;">Quiz</a>
+            <a href="#" onclick="afficherSection('contact');return false;">Contact</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Infos pratiques</h4>
+            <p>📍 20 Rue Pierre Semard</p>
+            <p>83000 Toulon</p>
+            <p>🕐 Lun : 14h–19h</p>
+            <p>Mar–Sam : 10h–19h</p>
+            <p>Dim : Fermé</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Suivez-nous</h4>
+            <a href="https://instagram.com/tsundoku_toulon" target="_blank" rel="noopener">📱 Instagram</a>
+            <a href="https://g.page/r/tsundoku-toulon/review" target="_blank" rel="noopener">⭐ Avis Google</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Tsundoku Toulon — Tous droits réservés</span>
+        <span>Fait avec 💜 à Toulon</span>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
